@@ -1,5 +1,7 @@
 <?php
 
+use MediaWiki\Html\Html;
+
 /**
  * Special:Extended-Inputbox — interface visuelle permettant de construire un bloc
  * <inputbox> (natif + paramètres étendus par cette extension), puis de
@@ -20,7 +22,11 @@ class SpecialExtendedInputbox extends SpecialPage {
 		// faire. Les vérifications spécifiques à LA page cible choisie (protection,
 		// blocage, etc.) restent de toute façon refaites par l'API MediaWiki
 		// elle-même au moment de action=edit, et gérées côté JS.
-		parent::__construct( 'Extended-Inputbox', 'edit' );
+		parent::__construct( 'Extended-Inputbox' );
+	}
+
+	public function getRestriction(): string {
+		return 'edit';
 	}
 
 	/**
